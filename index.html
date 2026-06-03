@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Awesome Icons - Xem & Tìm kiếm</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-page: #eef1f5;
+      --bg-panel: #fff;
+      --bg-input: #f5f7fa;
+      --bg-hover: #f0f3f7;
+      --bg-active: #e8f0fe;
+      --bg-cell-hover: #f8fafd;
+      --border: #dfe3e8;
+      --text: #2c3e50;
+      --text-muted: #5f6b7a;
+      --text-muted-2: #7f8c9a;
+      --accent: #5b8def;
+      --accent-text: #1a56db;
+      --icon-filter: brightness(0) saturate(100%);
+      --icon-opacity: 0.82;
+    }
+    [data-theme="dark"] {
+      --bg-page: #1a1d23;
+      --bg-panel: #252830;
+      --bg-input: #1a1d23;
+      --bg-hover: #2d3139;
+      --bg-active: #2d3139;
+      --bg-cell-hover: #2d3139;
+      --border: #3a3f4b;
+      --text: #e4e6eb;
+      --text-muted: #8b9199;
+      --text-muted-2: #8b9199;
+      --accent: #5c8aff;
+      --accent-text: #7ba3ff;
+      --icon-filter: brightness(0) invert(1);
+      --icon-opacity: 0.88;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+    .header {
+      padding: 12px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .theme-toggle {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 200px;
+      max-width: 400px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--text-muted-2); }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-panel);
+    }
+    .search-wrap { position: relative; }
+    .search-wrap::before {
+      content: '🔍';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .sidebar-title {
+      padding: 8px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted-2);
+    }
+    .folder-btn {
+      display: block;
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-size: 13px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+    .folder-btn:hover {
+      background: var(--bg-hover);
+    }
+    .folder-btn.active {
+      background: var(--bg-active);
+      border-left-color: var(--accent);
+      font-weight: 500;
+      color: var(--accent-text);
+    }
+    .main {
+      flex: 1;
+      overflow: auto;
+      padding: 20px;
+    }
+    .toolbar {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar .count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .pagination button {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-panel);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .pagination button:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .pagination span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 100px);
+      gap: 12px;
+      justify-content: start;
+    }
+    .icon-cell {
+      width: 100px;
+      height: 100px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-cell:hover {
+      border-color: var(--accent);
+      background: var(--bg-cell-hover);
+    }
+    .icon-cell img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: var(--icon-filter);
+      opacity: var(--icon-opacity);
+    }
+	
+	.icon-none{
+	    filter: none !important;
+    opacity: inherit !important;
+	}
+	
+    .icon-cell .name {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .icon-cell .folder-tag {
+      font-size: 9px;
+      color: var(--accent-text);
+      background: var(--bg-active);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--text-muted);
+    }
+    .empty-state p { margin: 0 0 8px; }
+    .loading { padding: 24px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Font Awesome Icons</h1>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Chuyển theme">
+      <span id="theme-icon">🌙</span>
+      <span id="theme-label">Tối</span>
+    </button>
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Tìm theo tên icon (toàn bộ folder)..." autocomplete="off">
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Chọn folder icon</div>
+      <div id="folder-list"></div>
+    </aside>
+    <main class="main">
+      <div class="toolbar">
+        <span class="count" id="count"></span>
+        <div class="pagination" id="pagination" style="display: none;">
+          <button type="button" id="prev">Trước</button>
+          <span id="page-info"></span>
+          <button type="button" id="next">Sau</button>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty-state" style="display: none;">
+        <p>Chọn một folder bên trái để xem icon.</p>
+      </div>
+      <div id="loading" class="loading" style="display: none;">Đang tải...</div>
+    </main>
+  </div>
+
+  <script src="icons-manifest.js"></script>
+  <script>
+  
+  const style = document.createElement('style');
+  style.textContent = `
+    .icon-cell.copied {
+      border-color: #10b981 !important;
+      background: #d1fae5 !important;
+    }
+    [data-theme="dark"] .icon-cell.copied {
+      background: #064e3b !important;
+    }
+  `;
+  document.head.appendChild(style);
+  
+    const THEME_KEY = 'fa-icons-theme';
+    const PAGE_SIZE = 120;
+    let manifest = window.ICONS_MANIFEST || null;
+
+    (function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      updateThemeButton(dark);
+    })();
+
+    function updateThemeButton(isDark) {
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      if (label) label.textContent = isDark ? 'Sáng' : 'Tối';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = !isDark;
+      document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
+      localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
+      updateThemeButton(next);
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    let currentFolder = null;
+    let filteredIcons = [];
+    let currentPage = 1;
+
+    const el = {
+      folderList: document.getElementById('folder-list'),
+      search: document.getElementById('search'),
+      grid: document.getElementById('grid'),
+      count: document.getElementById('count'),
+      pagination: document.getElementById('pagination'),
+      prev: document.getElementById('prev'),
+      next: document.getElementById('next'),
+      pageInfo: document.getElementById('page-info'),
+      empty: document.getElementById('empty'),
+      loading: document.getElementById('loading')
+    };
+	
+	 function copyToClipboard(text, element) {
+    navigator.clipboard.writeText(text).then(() => {
+      element.classList.add('copied');
+      setTimeout(() => element.classList.remove('copied'), 800);
+    }).catch(err => {
+      console.error('Copy failed:', err);
+    });
+  }
+
+    function renderFolderMenu() {
+      if (!manifest) return;
+      const folders = Object.keys(manifest).sort((a, b) => a.localeCompare(b));
+      el.folderList.innerHTML = folders.map(f => 
+        `<button type="button" class="folder-btn" data-folder="${escapeHtml(f)}">${escapeHtml(f)}</button>`
+      ).join('');
+      el.folderList.querySelectorAll('.folder-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectFolder(btn.dataset.folder));
+      });
+    }
+
+    function escapeHtml(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function selectFolder(folder) {
+      currentFolder = folder;
+      currentPage = 1;
+      el.folderList.querySelectorAll('.folder-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.folder === folder);
+      });
+      applyFilter();
+    }
+
+    function getFilteredList() {
+      if (!manifest) return [];
+      const q = (el.search.value || '').trim().toLowerCase();
+      if (q) {
+        const list = [];
+        const folders = Object.keys(manifest).sort((a, b) => a.localeCompare(b));
+        for (const folder of folders) {
+          const names = manifest[folder] || [];
+          for (const name of names) {
+            if (name.toLowerCase().includes(q)) list.push({ folder, name });
+          }
+        }
+        return list;
+      }
+      if (!currentFolder) return [];
+      const names = manifest[currentFolder] || [];
+      return names.map(name => ({ folder: currentFolder, name }));
+    }
+
+    function applyFilter() {
+      filteredIcons = getFilteredList();
+      currentPage = 1;
+      renderGrid();
+      updatePagination();
+      updateCount();
+    }
+
+    function updateCount() {
+      const total = filteredIcons.length;
+      el.count.textContent = total === 0 ? '' : `${total} icon${total !== 1 ? 's' : ''}`;
+    }
+
+    function updatePagination() {
+      const total = filteredIcons.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      el.pagination.style.display = total > PAGE_SIZE ? 'flex' : 'none';
+      el.prev.disabled = currentPage <= 1;
+      el.next.disabled = currentPage >= totalPages;
+      el.pageInfo.textContent = `Trang ${currentPage} / ${totalPages}`;
+    }
+
+    function renderGrid() {
+  el.empty.style.display = 'none';
+  const isSearchMode = (el.search.value || '').trim().length > 0;
+  if (!isSearchMode && !currentFolder) {
+    el.grid.innerHTML = '';
+    el.empty.style.display = 'block';
+    el.empty.querySelector('p').textContent = 'Chọn một folder bên trái để xem icon.';
+    return;
+  }
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const slice = filteredIcons.slice(start, start + PAGE_SIZE);
+  if (slice.length === 0) {
+    el.grid.innerHTML = '';
+    el.empty.style.display = 'block';
+    el.empty.querySelector('p').textContent = isSearchMode ? 'Không có icon nào trùng với từ khóa.' : 'Không có icon trong folder này.';
+    return;
+  }
+  
+  // PHẦN SỬA: Thêm data-copy-key và thay đổi title
+  el.grid.innerHTML = slice.map(item => {
+    const src = `${encodeURIComponent(item.folder)}/${encodeURIComponent(item.name)}.svg`;
+    const folderTag = isSearchMode ? `<span class="folder-tag" title="Folder: ${escapeHtml(item.folder)}">${escapeHtml(item.folder)}</span>` : '';
+    const copyKey = `${item.name} ${item.folder}`;
+	const className =  item.folder?.endsWith('.color') ? "icon-none" : "";
+    return `<div class="icon-cell" title="Click để copy: ${escapeHtml(copyKey)}" data-copy-key="${escapeHtml(copyKey)}" style="cursor: pointer;">
+      <img class="${className}" src="${src}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.parentElement.classList.add('broken')">
+      <span class="name">${escapeHtml(item.name)}</span>
+      ${folderTag}
+    </div>`;
+  }).join('');
+
+  // PHẦN THÊM: Event listener để copy khi click
+  el.grid.querySelectorAll('.icon-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const copyKey = cell.dataset.copyKey;
+      copyToClipboard(copyKey, cell);
+    });
+  });
+}
+
+    function goPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(filteredIcons.length / PAGE_SIZE));
+      currentPage = Math.max(1, Math.min(totalPages, currentPage + delta));
+      renderGrid();
+      updatePagination();
+      el.main.scrollTop = 0;
+    }
+
+    el.search.addEventListener('input', () => { currentPage = 1; applyFilter(); });
+    el.prev.addEventListener('click', () => goPage(-1));
+    el.next.addEventListener('click', () => goPage(1));
+
+    if (!manifest || !Object.keys(manifest).length) {
+      el.loading.style.display = 'block';
+      el.loading.textContent = 'Chưa có icons-manifest.js. Chạy: node build-manifest.js';
+    } else {
+      renderFolderMenu();
+      const first = Object.keys(manifest).sort((a, b) => a.localeCompare(b))[0];
+      selectFolder(first);
+    }
+  </script>
+</body>
+</html>

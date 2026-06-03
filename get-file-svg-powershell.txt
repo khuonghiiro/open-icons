@@ -1,0 +1,46 @@
+Get-ChildItem $folder -Filter "*.svg" |
+Sort-Object BaseName |
+ForEach-Object {
+    $fileName = $_.BaseName
+    "{ `"$fileName developer-icons.color`", `"Assets/Icons/developer-icons.color/$fileName.svg`" },"
+}
+
+=>
+{ "42-group developer-icons.color", "Assets/Icons/developer-icons.color/42-group.svg" },
+{ "activity developer-icons.color", "Assets/Icons/developer-icons.color/activity.svg" },
+{ "airplay developer-icons.color", "Assets/Icons/developer-icons.color/airplay.svg" },
+
+
+
+(
+    Get-ChildItem -Filter "*.svg" |
+    Sort-Object BaseName |
+    ForEach-Object {
+        """$($_.BaseName) developer-icons.color"""
+    }
+) -join ",`r`n"
+
+
+
+
+
+$folder = "D:\UngDung_PC\Flow-App\Assets\Icons\developer-icons.color"
+
+(
+    Get-ChildItem -Path $folder -Filter "*.svg" |
+    Sort-Object BaseName |
+    ForEach-Object {
+        "    `"$($_.BaseName)`""
+    }
+) -join ",`r`n"
+
+
+
+=>
+    "x-dark",
+    "x-light",
+    "yoga",
+    "youtube",
+    "youtube-wordmark",
+    "zen",
+    "zod"
